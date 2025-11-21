@@ -160,21 +160,15 @@ export function beforeSend(event: ErrorEvent, hint: EventHint) {
 3. **Constructor name is preserved**: `error.constructor.name` returns `'CustomApiError'`
 4. **Only instanceof fails**: The prototype chain appears to be broken specifically for `instanceof` checks
 
-## Possible Causes
-
-1. **Module duplication**: Next.js server bundles may load the same class multiple times in different contexts
-2. **Serialization**: Sentry SDK might serialize/deserialize errors, breaking the prototype chain
-3. **Cross-bundle communication**: Server Components and Sentry initialization may run in separate bundles
-
 ## Questions for Sentry Team
 
 1. Does Sentry SDK serialize/deserialize errors between `captureException` and `beforeSend`?
 2. Is there a known issue with Next.js Server Components and custom error classes?
 3. Is using `name` property checks instead of `instanceof` the recommended approach?
 
-## Related Issues
+## Issue link
 
-- [Link to any related GitHub issues if found]
+https://github.com/getsentry/sentry-javascript/issues/18277
 
 ## License
 
